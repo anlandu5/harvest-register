@@ -1,0 +1,12 @@
+name = "harvest-register"
+main = "worker.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[build]
+command = "node build.mjs"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "harvest-register"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

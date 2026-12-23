@@ -1,0 +1,14 @@
+{
+  "name": "harvest-register",
+  "private": true,
+  "type": "module",
+  "description": "基于 Cloudflare Workers 和 D1 的收菜登记簿",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node preview.mjs",
+    "test": "node test.mjs"
+  }
+}

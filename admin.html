@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>收菜管理后台</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          15px/1.55 system-ui,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        color: #203e30;
+        --green: #296346;
+        --line: #d3dfcf;
+        --muted: #627665;
+        --red: #a43927;
+      }
+      body {
+        margin: 0;
+        padding: 32px 17px;
+        background: #faf5e4 radial-gradient(#d3c99973 0.9px, transparent 1px) 0 0 / 18px 18px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: 0.04em;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      a,
+      button {
+        color: var(--green);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      main {
+        max-width: 990px;
+        margin: auto;
+      }
+      header,
+      nav,
+      .flex,
+      .actions,
+      .buttons,
+      .head,
+      .checks,
+      .row,
+      .navset {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header,
+      .head,
+      .row,
+      nav {
+        justify-content: space-between;
+      }
+      header {
+        margin: 0 0 20px;
+      }
+      header small {
+        font-size: 14px;
+      }
+      #wall {
+        font-size: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+      nav {
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 22px;
+      }
+      nav button {
+        padding: 12px 2px;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: none;
+        color: var(--muted);
+        border-radius: 0;
+      }
+      nav .on {
+        border-color: var(--green);
+        color: var(--green);
+      }
+      .navset {
+        gap: 22px;
+      }
+      .panel,
+      dialog {
+        background: #fffef8;
+        border: 1.5px solid #294935;
+        border-radius: 21px;
+        padding: 24px 28px;
+        box-shadow: 0 4px #294935;
+        color: inherit;
+      }
+      dialog {
+        width: min(490px, 93vw);
+        max-height: 90svh;
+      }
+      dialog::backdrop {
+        background: #1338296b;
+      }
+      #auth {
+        max-width: 408px;
+        margin: 12vh auto 0;
+        text-align: center;
+        overflow: hidden;
+        padding: 0 30px 27px;
+      }
+      .garden {
+        display: block;
+        width: calc(100% + 60px);
+        margin: 0 -30px 22px;
+        background: #d2ebe9;
+        border-bottom: 1.5px solid #294935;
+      }
+      #auth a {
+        display: block;
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      #auth button {
+        width: 100%;
+        margin-top: 22px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        margin: 16px 0 6px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      input,
+      textarea,
+      button,
+      select {
+        font: inherit;
+        min-width: 0;
+        color: inherit;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: white;
+        border: 1px solid #bccdbb;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        font-size: 16px;
+      }
+      textarea {
+        resize: vertical;
+      }
+      button {
+        cursor: pointer;
+        color: var(--green);
+        font-weight: 600;
+        padding: 8px 14px;
+        white-space: nowrap;
+      }
+      button:hover {
+        background: #eff5ea;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: wait;
+      }
+      .primary {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+      }
+      .primary:hover {
+        background: #204e36;
+      }
+      .danger {
+        color: var(--red);
+        border-color: #e5b4a7;
+      }
+      .danger:hover {
+        background: #fff2ec;
+      }
+      :focus-visible {
+        outline: 3px solid #de9038;
+        outline-offset: 2px;
+      }
+      p,
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      small {
+        font-size: 13px;
+        font-weight: 450;
+      }
+      p {
+        margin-top: 6px;
+      }
+      .head {
+        margin-bottom: 18px;
+      }
+      .row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        gap: 12px;
+      }
+      .data {
+        flex: 1;
+        min-width: 110px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .data strong,
+      .data small {
+        display: block;
+      }
+      .when {
+        min-width: 168px;
+        font-variant-numeric: tabular-nums;
+      }
+      .countdown {
+        font-weight: 700;
+        color: var(--green);
+      }
+      .ready {
+        color: #a34a1b;
+      }
+      .row button {
+        padding: 6px 11px;
+        font-size: 14px;
+      }
+      .buttons {
+        justify-content: flex-end;
+        margin-top: 20px;
+      }
+      #status,
+      .error {
+        color: var(--red);
+        overflow-wrap: anywhere;
+      }
+      #status:not(:empty),
+      .error:not(:empty) {
+        margin: 12px 0;
+      }
+      #status.good {
+        color: var(--green);
+      }
+      #records:empty:after {
+        content: '还没有收菜记录';
+        display: block;
+        text-align: center;
+        padding: 40px 0;
+        color: var(--muted);
+      }
+      .setting {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .setting .flex input {
+        flex: 1 1 152px;
+      }
+      .setting select {
+        width: 120px;
+      }
+      .setting .checks {
+        gap: 17px;
+        margin-top: 10px;
+      }
+      .checks label {
+        margin: 0;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      input[type='checkbox'] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--green);
+      }
+      .setting textarea {
+        margin-top: 10px;
+      }
+      .setting button {
+        font-size: 13px;
+        padding: 5px 9px;
+      }
+      .savebar {
+        position: sticky;
+        bottom: 0;
+        padding: 14px 0 0;
+        background: #fffef8;
+        border-top: 1px solid var(--line);
+      }
+      #codePane,
+      #passPane {
+        max-width: 470px;
+      }
+      #loginError.good {
+        color: var(--green);
+      }
+      #issueLink {
+        margin: 14px 0 6px;
+      }
+      #question {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 650px) {
+        body {
+          padding: 18px 12px;
+        }
+        .panel,
+        dialog {
+          padding: 17px;
+        }
+        #auth {
+          padding: 0 24px 24px;
+        }
+        .garden {
+          width: calc(100% + 48px);
+          margin-inline: -24px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .row .actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+        .when {
+          font-size: 14px;
+          min-width: 145px;
+          text-align: right;
+        }
+        .navset {
+          gap: 0;
+          justify-content: space-between;
+          width: 100%;
+        }
+        nav button {
+          font-size: 14px;
+          padding-inline: 0;
+        }
+        .actions {
+          gap: 6px;
+        }
+        button {
+          font-size: 14px;
+          padding: 8px 10px;
+        }
+        .data {
+          min-width: 78px;
+        }
+        .setting .checks {
+          gap: 11px;
+        }
+      }
+      @media (max-width: 390px) {
+        nav button {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 355px) {
+        .navset {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <form id="auth" class="panel">
+      <!--garden-->
+      <h1>收菜管理后台</h1>
+      <label for="password">管理员密码</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        id="password"
+        required
+        placeholder="请输入管理员密码"
+      />
+      <div id="loginError" role="alert" class="error"></div>
+      <button class="primary" id="login">登录后台</button>
+      <a href="/">返回收菜清单</a>
+    </form>
+    <main id="dashboard" hidden>
+      <header>
+        <div>
+          <h1>收菜管理后台</h1>
+          <small>北京时间　<b id="wall"></b></small>
+        </div>
+        <div class="flex"><a href="/">查看公开清单</a><button id="logout">退出登录</button></div>
+      </header>
+      <div class="panel">
+        <nav>
+          <div class="navset">
+            <button class="on" data-pane="listPane">收菜记录</button
+            ><button data-pane="fieldPane">表单字段</button
+            ><button data-pane="codePane">修改填写码</button
+            ><button data-pane="passPane">管理员密码</button>
+          </div>
+        </nav>
+        <div id="status" role="status"></div>
+        <section id="listPane">
+          <div class="head">
+            <h2 id="total">收菜记录</h2>
+            <div class="actions">
+              <button id="reload">刷新</button><button id="export">导出 Excel</button
+              ><button id="purge" class="danger">删除已到期</button>
+            </div>
+          </div>
+          <div id="records"></div>
+        </section>
+        <section id="fieldPane" hidden>
+          <div class="head">
+            <div>
+              <h2>表单字段</h2>
+              <p>
+                收菜时间固定必填。停用字段后保留历史值，未公开的字段只向管理员和持有修改链接的人显示。
+              </p>
+            </div>
+          </div>
+          <div id="options"></div>
+          <div class="savebar">
+            <div class="flex">
+              <button id="add">＋ 添加字段</button
+              ><button id="save" class="primary">保存字段设置</button>
+            </div>
+            <small>最多启用 20 项。已保存字段的类型固定，换类型可停用后新建。</small>
+          </div>
+        </section>
+        <section id="codePane" hidden>
+          <h2>修改填写码</h2>
+          <p>保存后立即生效，原填写码随即失效。管理员密码保持不变。</p>
+          <form id="codeForm">
+            <label for="newcode">新填写码</label
+            ><input id="newcode" type="password" required maxlength="64" autocomplete="off" />
+            <label for="repeat">再次输入</label
+            ><input id="repeat" type="password" required maxlength="64" autocomplete="off" />
+            <div class="buttons"><button class="primary">保存新填写码</button></div>
+          </form>
+        </section>
+        <section id="passPane" hidden>
+          <h2>修改管理员密码</h2>
+          <p>新密码至少 10 个字符，不能与填写码相同。修改后所有设备都需要重新登录。</p>
+          <form id="passForm">
+            <label for="current">当前管理员密码</label
+            ><input
+              id="current"
+              type="password"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+            />
+            <label for="nextPass">新管理员密码</label
+            ><input
+              id="nextPass"
+              type="password"
+              autocomplete="new-password"
+              minlength="10"
+              maxlength="128"
+              required
+            />
+            <label for="repeatPass">确认新管理员密码</label
+            ><input
+              id="repeatPass"
+              type="password"
+              autocomplete="new-password"
+              minlength="10"
+              maxlength="128"
+              required
+            />
+            <div class="buttons"><button class="primary">保存新密码</button></div>
+          </form>
+        </section>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <form id="modalForm">
+        <h2 id="modalTitle"></h2>
+        <p id="question"></p>
+        <div id="editFields"></div>
+        <div id="editTime">
+          <label for="editDate">收菜时间（北京时间）</label
+          ><input
+            id="editDate"
+            type="datetime-local"
+            step="1"
+            min="0001-01-01T00:00"
+            max="9999-12-31T23:59:59"
+          />
+        </div>
+        <div class="error" id="modalError" role="alert"></div>
+        <div class="buttons">
+          <button id="cancel" type="button">取消</button
+          ><button id="confirm" class="primary">保存</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="issued">
+      <h2>专属修改链接</h2>
+      <p>仅交给这条记录的提交者。持有链接的人可以查看和修改这条记录，包括未公开的填写内容。</p>
+      <input id="issueLink" aria-label="专属修改链接" readonly />
+      <small id="issueStatus" role="status">关闭后无法再次查看此链接。</small>
+      <div class="buttons">
+        <button id="closeLink">关闭</button
+        ><button id="copyIssued" class="primary">复制修改链接</button>
+      </div>
+    </dialog>
+    <script>
+      /*shared*/
+      /*excel*/
+      /*admin*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>收菜登记簿</title>
+    <meta name="theme-color" content="#fbf6e5" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='33' font-size='32'%3E%F0%9F%A5%95%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #203e30;
+        --green: #296346;
+        --line: #c7d1be;
+        --paper: #fffef7;
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 32px 16px;
+        background-color: #faf5e4;
+        background-image: radial-gradient(#d3c99973 0.95px, transparent 1px);
+        background-size: 18px 18px;
+      }
+      main {
+        width: min(456px, 100%);
+        background: var(--paper);
+        border: 2px solid var(--ink);
+        border-radius: 28px;
+        box-shadow:
+          0 5px var(--ink),
+          0 18px 42px #61430c12;
+        overflow: hidden;
+      }
+      .garden {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 2px solid var(--ink);
+        background: #d2ebe9;
+      }
+      section {
+        padding: 30px 38px 38px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        text-align: center;
+        letter-spacing: 0.07em;
+        font-weight: 800;
+        line-height: 1.4;
+        font-size: 30px;
+      }
+      p {
+        margin: 7px 0 27px;
+        color: #647361;
+        text-align: center;
+        font-size: 15px;
+      }
+      label,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 15px;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      input,
+      button {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        background: none;
+        min-width: 0;
+        padding: 0;
+      }
+      input {
+        width: 100%;
+        height: 50px;
+        outline: 0;
+        padding: 0 15px;
+        border: 1.5px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+      }
+      input::placeholder {
+        color: #8a968c;
+        opacity: 1;
+      }
+      input:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px #93c59145;
+      }
+      button {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 650;
+      }
+      button:focus-visible {
+        outline: 3px solid #dc872e;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+      button svg,
+      label svg,
+      .line svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .primary {
+        border-radius: 12px;
+        background: var(--green);
+        color: #fffef7;
+        width: 100%;
+        padding: 13px 16px;
+        letter-spacing: 0.05em;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+      .primary:hover {
+        background: #204d36;
+      }
+      .primary:active {
+        transform: translateY(2px);
+      }
+      .primary svg {
+        width: 21px;
+        height: 21px;
+      }
+      .password {
+        position: relative;
+      }
+      #code {
+        padding-right: 50px;
+      }
+      #eye {
+        position: absolute;
+        right: 2px;
+        top: 2px;
+        width: 46px;
+        height: 46px;
+        color: #637566;
+        border-radius: 10px;
+      }
+      #eye svg {
+        width: 21px;
+        height: 21px;
+      }
+      #eye[aria-pressed='true'] path:last-child {
+        display: none;
+      }
+      .error {
+        font-size: 14px;
+        color: #ae372b;
+        line-height: 21px;
+        min-height: 26px;
+        padding-top: 2px;
+      }
+      #entry {
+        padding-top: 23px;
+        padding-bottom: 29px;
+      }
+      #entry h2 {
+        font-size: 26px;
+        margin-bottom: 19px;
+      }
+      .line {
+        justify-content: space-between;
+        margin-top: 17px;
+      }
+      .line label {
+        margin: 0;
+      }
+      .line button {
+        font-size: 14px;
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #date {
+        appearance: none;
+        line-height: normal;
+        text-align: left;
+        color-scheme: light;
+      }
+      #date::-webkit-date-and-time-value {
+        text-align: left;
+      }
+      .time {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 10px 0 6px;
+        font-weight: 700;
+      }
+      .time input {
+        flex: 1;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        font-weight: 550;
+        font-size: 18px;
+        padding: 0 3px;
+      }
+      small {
+        font-size: 13px;
+        color: #61705e;
+      }
+      #receipt {
+        margin: 20px 0 24px;
+        padding: 14px 0;
+        border-block: 1px dashed var(--line);
+      }
+      #receipt div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        font-size: 15px;
+      }
+      dt {
+        flex: none;
+        color: #647361;
+      }
+      dd {
+        margin: 0;
+        word-break: break-all;
+        text-align: right;
+        font-weight: 600;
+      }
+      #done h2 {
+        font-size: 26px;
+      }
+      h1:focus,
+      h2:focus {
+        outline: none;
+      }
+      #home {
+        padding: 24px 28px 30px;
+      }
+      .toolbar,
+      .tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .toolbar h1 {
+        font-size: 25px;
+        letter-spacing: 0.04em;
+      }
+      #start {
+        width: auto;
+        font-size: 15px;
+        letter-spacing: 0;
+        gap: 5px;
+        padding: 11px 15px;
+      }
+      #start svg {
+        width: 18px;
+        height: 18px;
+      }
+      .tools {
+        margin: 13px 0 8px;
+        font-size: 13px;
+        color: #61705e;
+      }
+      .tools button,
+      .back,
+      #more,
+      #again {
+        color: var(--green);
+        font-size: 14px;
+        gap: 5px;
+        min-height: 36px;
+      }
+      .tools svg {
+        width: 15px;
+        height: 15px;
+      }
+      .back,
+      #more,
+      #again {
+        margin: 10px auto 0;
+      }
+      .tablewrap {
+        max-height: clamp(228px, 43svh, 475px);
+        overflow: auto;
+        border-block: 1px solid #d7decd;
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        table-layout: fixed;
+        text-align: left;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        overflow-wrap: anywhere;
+      }
+      th {
+        font-size: 14px;
+        color: #45624b;
+        position: sticky;
+        top: 0;
+        background: #eaf0df;
+      }
+      th:last-child,
+      td:last-child {
+        width: 191px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      tr + tr td {
+        border-top: 1px dashed #d6ddcc;
+      }
+      #notice {
+        margin: 0;
+        padding: 26px 0 18px;
+        font-size: 14px;
+      }
+      #notice:empty {
+        display: none;
+      }
+      #entry small {
+        display: block;
+      }
+      @media (max-width: 420px) {
+        #home {
+          padding: 20px 17px 24px;
+        }
+        .toolbar h1 {
+          font-size: clamp(20px, 6vw, 24px);
+        }
+        #start {
+          padding: 10px;
+          font-size: 14px;
+        }
+        th,
+        td {
+          padding: 11px 7px;
+        }
+        th:last-child,
+        td:last-child {
+          width: 118px;
+        }
+        time span {
+          display: block;
+          font-size: 13px;
+          color: #61705e;
+        }
+        time {
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+      @media (max-width: 490px) {
+        section {
+          padding: 24px 23px 28px;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        p {
+          margin-bottom: 24px;
+        }
+        main {
+          border-radius: 23px;
+        }
+        body {
+          padding: 18px 14px 24px;
+        }
+      }
+      @media (max-height: 760px) and (min-width: 490px) {
+        body:has(#entry:not([hidden])) .garden {
+          max-height: 142px;
+        }
+      }
+      main:has(#home:not([hidden])) {
+        width: min(572px, 100%);
+      }
+      #home {
+        padding-inline: clamp(14px, 4vw, 27px);
+      }
+      #wall,
+      .countdown {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--green);
+        letter-spacing: 0.02em;
+      }
+      #wall {
+        font-size: 16px;
+        margin-left: 5px;
+      }
+      .countdown {
+        white-space: pre-line;
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: normal;
+      }
+      .ready {
+        color: #a34a1b;
+      }
+      th:nth-last-child(2),
+      td:nth-last-child(2) {
+        text-align: center;
+        width: 124px;
+        font-variant-numeric: tabular-nums;
+      }
+      th:last-child,
+      td:last-child {
+        width: 118px;
+      }
+      time {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      time span {
+        display: block;
+        font-size: 13px;
+        color: #61705e;
+        font-weight: 450;
+      }
+      td strong,
+      td small {
+        display: block;
+        white-space: pre-wrap;
+      }
+      td small {
+        margin: 2px 0;
+      }
+      .custom label {
+        justify-content: space-between;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+      }
+      .custom small {
+        flex: none;
+        font-size: 12px;
+        font-weight: 450;
+      }
+      textarea,
+      select {
+        display: block;
+        background: white;
+        color: inherit;
+        width: 100%;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font: inherit;
+        resize: vertical;
+      }
+      #receipt dt {
+        flex: 0 1 auto;
+        overflow-wrap: anywhere;
+      }
+      #receipt dd {
+        white-space: pre-wrap;
+      }
+      @media (max-width: 490px) {
+        th,
+        td {
+          padding: 10px 3px;
+          font-size: 14px;
+        }
+        th:nth-last-child(2),
+        td:nth-last-child(2) {
+          width: 99px;
+        }
+        th:last-child,
+        td:last-child {
+          width: 89px;
+        }
+        .countdown {
+          font-size: 14px;
+        }
+        time {
+          font-size: 15px;
+        }
+        time span {
+          font-size: 12px;
+        }
+      }
+      .edit-actions {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .edit-actions button {
+        flex: 1;
+        border: 1px solid var(--line);
+        padding: 10px 4px;
+        border-radius: 10px;
+        color: var(--green);
+        font-size: 14px;
+      }
+      #linkNote,
+      #savingNote {
+        display: block;
+        text-align: center;
+        font-size: 13px;
+        color: #61705e;
+        margin: 8px 0;
+      }
+      #linkNote {
+        margin-bottom: 16px;
+      }
+      .own {
+        color: var(--green);
+        font-size: 14px;
+        padding: 5px 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #rememberRow {
+        display: flex;
+        align-items: flex-start;
+        font-weight: 450;
+        font-size: 14px;
+        margin-top: 12px;
+        color: #486150;
+      }
+      #remember {
+        height: 17px;
+        width: 17px;
+        flex: none;
+        margin: 2px 0;
+        accent-color: var(--green);
+      }
+      #remember:focus {
+        outline: 2px solid var(--green);
+      }
+      #editWait p {
+        margin: 18px 0;
+      }
+      #reviewLink {
+        margin: 10px auto 0;
+        color: var(--green);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!--garden-->
+      <section id="home">
+        <div class="toolbar">
+          <h1 tabindex="-1">收菜登记簿</h1>
+          <button id="start" class="primary">
+            <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" /></svg>我要登记
+          </button>
+        </div>
+        <div class="tools">
+          <span>北京时间 <b id="wall"></b></span>
+          <button id="refresh">
+            <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6" /></svg>刷新
+          </button>
+        </div>
+        <div class="tablewrap">
+          <table aria-label="大家的收菜记录">
+            <thead>
+              <tr>
+                <th scope="col" id="who">种菜人</th>
+                <th scope="col" aria-sort="ascending">收菜时间 ↑</th>
+                <th scope="col">剩余时间</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="notice" role="status">正在读取收菜记录…</p>
+        </div>
+        <button id="more" hidden>加载更多</button>
+      </section>
+      <section id="editWait" hidden>
+        <h2>修改登记</h2>
+        <p id="editMessage" role="status">正在读取你的登记…</p>
+        <button class="back">返回收菜清单</button>
+      </section>
+      <section id="gate" hidden>
+        <h2>收菜登记簿</h2>
+        <p>输入填写码，登记你的收菜时间</p>
+        <form id="unlock">
+          <label for="code"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="8" cy="8" r="5.5" />
+              <path d="m12 12 9 9m-5-5 3-3m0 6 2.5-2.5" /></svg
+            >填写码</label
+          >
+          <div class="password">
+            <input
+              id="code"
+              type="password"
+              placeholder="请输入填写码"
+              maxlength="64"
+              required
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="codeError"
+            />
+            <button type="button" id="eye" aria-label="显示填写码" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+          <div role="alert" class="error" id="codeError"></div>
+          <button class="primary">
+            开始填写<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </button>
+        </form>
+        <button class="back">返回收菜清单</button>
+      </section>
+      <section id="entry" hidden>
+        <h2>收菜登记簿</h2>
+        <form id="register">
+          <div id="custom" class="custom"></div>
+          <div class="line">
+            <label for="date"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M12 6v6l4 2" /></svg
+              >收菜时间</label
+            ><button type="button" id="now">填入当前时间</button>
+          </div>
+          <input id="date" type="date" required min="0001-01-01" max="9999-12-31" />
+          <div class="time" role="group" aria-label="时分秒">
+            <input inputmode="numeric" aria-label="时" placeholder="时" maxlength="2" required />:
+            <input inputmode="numeric" aria-label="分" placeholder="分" maxlength="2" required />:
+            <input inputmode="numeric" aria-label="秒" placeholder="秒" maxlength="2" required />
+          </div>
+          <small>北京时间 · 24 小时制，精确到秒</small>
+          <small id="defaultHint">默认一个月后，可直接修改日期和时间。</small>
+          <label id="rememberRow"
+            ><input
+              id="remember"
+              type="checkbox"
+              checked
+            />在此浏览器保留修改权限。共用设备请取消勾选。</label
+          >
+          <div role="alert" class="error" id="entryError"></div>
+          <button class="primary">提交登记</button>
+        </form>
+        <button id="reviewLink" hidden>复制修改链接</button>
+        <input id="manualEdit" readonly hidden aria-label="专属修改链接" />
+        <small id="savingNote" role="status"></small>
+        <button class="back">返回收菜清单</button>
+      </section>
+      <section id="done" hidden>
+        <h2 tabindex="-1">登记成功</h2>
+        <dl id="receipt"></dl>
+        <div class="edit-actions">
+          <button id="revise">修改登记</button><button id="share">复制修改链接</button>
+        </div>
+        <input id="manual" readonly hidden aria-label="专属修改链接" />
+        <small id="linkNote" role="status"></small>
+        <button class="primary" id="view">查看收菜清单</button>
+        <button id="again">再填一条</button>
+      </section>
+    </main>
+    <script>
+      /*shared*/
+      let version,
+        fields = [],
+        loadedVersion
+      const clock = Array.from(document.querySelectorAll('.time input'))
+      const show = (id) => {
+        for (const section of document.querySelectorAll('section'))
+          section.hidden = section.id !== id
+      }
+      let access = '',
+        requestId
+      let editToken = '',
+        editRevision = '',
+        editTag = '',
+        draftToken = '',
+        opening
+      const storageKey = (tag) => 'harvest:edit:' + tag
+      function savedToken(tag) {
+        try {
+          return tag && localStorage.getItem(storageKey(tag))
+        } catch {
+          return null
+        }
+      }
+      function remember(tag, token) {
+        if (!tag) return false
+        try {
+          if (el('remember').checked) localStorage.setItem(storageKey(tag), token)
+          else localStorage.removeItem(storageKey(tag))
+          return !!savedToken(tag)
+        } catch {
+          return false
+        }
+      }
+      function clearEditor() {
+        opening?.abort()
+        access = editToken = editRevision = editTag = draftToken = ''
+        requestId = null
+        el('register').reset()
+        el('custom').replaceChildren()
+        el('receipt').replaceChildren()
+        el('entryError').textContent = el('savingNote').textContent = ''
+        for (const id of ['manual', 'manualEdit']) {
+          el(id).value = ''
+          el(id).hidden = true
+        }
+        el('reviewLink').hidden = true
+        el('defaultHint').hidden = false
+        el('entry').querySelector('h2').textContent = '收菜登记簿'
+        el('register').querySelector('.primary').textContent = '提交登记'
+      }
+      async function openMine(token, keep = true) {
+        clearEditor()
+        const controller = (opening = new AbortController())
+        const timer = setTimeout(() => controller.abort(), 15000)
+        show('editWait')
+        el('editMessage').textContent = '正在读取你的登记…'
+        const start = Date.now()
+        try {
+          const response = await fetch('/mine', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token }),
+            signal: controller.signal,
+          })
+          const result = await response.json()
+          if (controller !== opening || el('editWait').hidden) return
+          if (!response.ok) {
+            el('editMessage').textContent = result.error || '读取失败，请重试'
+            return
+          }
+          const { item } = result
+          calibrate(result.now, start)
+          fields = result.fields
+          version = result.version
+          editRevision = result.rev
+          editToken = token
+          editTag = result.tag
+          el('remember').checked = keep
+          fieldInputs(el('custom'), fields, item)
+          fillHarvestTime(item.harvest_time)
+          el('defaultHint').hidden = true
+          el('entry').querySelector('h2').textContent = '修改登记'
+          el('register').querySelector('.primary').textContent = '保存修改'
+          el('reviewLink').hidden = false
+          el('savingNote').textContent = '持有链接的人能查看并修改这条登记，请勿转发。'
+          show('entry')
+          el('register').querySelector('input,select,textarea').focus()
+        } catch {
+          if (controller === opening) el('editMessage').textContent = '读取失败，请重新打开修改链接'
+        } finally {
+          clearTimeout(timer)
+        }
+      }
+      function followLink() {
+        if (!location.hash.startsWith('#edit=')) return false
+        const token = location.hash.slice(6)
+        history.replaceState(null, '', location.pathname)
+        openMine(token, false)
+        return true
+      }
+      el('revise').onclick = () => openMine(editToken, !!savedToken(editTag))
+      el('share').onclick = () => copyPrivateLink(editToken, el('manual'), el('linkNote'))
+      el('reviewLink').onclick = () =>
+        copyPrivateLink(editToken, el('manualEdit'), el('savingNote'))
+      window.addEventListener('hashchange', followLink)
+      let reading
+      async function refresh(append = false) {
+        reading?.abort()
+        const controller = (reading = new AbortController())
+        const timer = setTimeout(() => controller.abort(), 15000)
+        const rows = el('rows')
+        const offset = append ? rows.rows.length : 0
+        el('refresh').disabled = el('more').disabled = true
+        el('notice').textContent = rows.rows.length ? '' : '正在读取收菜记录…'
+        try {
+          const start = Date.now()
+          const response = await fetch('/harvests?offset=' + offset, { signal: controller.signal })
+          if (!response.ok) throw new Error()
+          const { items, more, now, fields: visible, version: v } = await response.json()
+          if (controller !== reading) return
+          if (append && v !== loadedVersion) return refresh()
+          loadedVersion = v
+          el('who').textContent =
+            visible.length === 1 ? visible[0].label : visible.length ? '登记信息' : '序号'
+          if (!append) {
+            rows.replaceChildren()
+            document.querySelector('.tablewrap').scrollTop = 0
+          }
+          for (const item of items) {
+            const row = rows.insertRow()
+            const info = row.insertCell()
+            if (!visible.length) info.textContent = rows.rows.length
+            visible.forEach((f, i) => {
+              const value = item.values[f.key] || '—'
+              info.append(
+                dom(
+                  i ? 'small' : 'strong',
+                  (visible.length > 1 && f.key !== 'grower' ? f.label + '：' : '') + value
+                )
+              )
+            })
+            const token = savedToken(item.tag)
+            if (token) {
+              const edit = dom('button', '修改登记', 'own')
+              edit.onclick = () => openMine(token)
+              info.append(edit)
+            }
+            const stamp = document.createElement('time')
+            stamp.dateTime = item.harvest_time.replace(' ', 'T') + '+08:00'
+            const date = document.createElement('span')
+            date.textContent = item.harvest_time.slice(0, 10)
+            stamp.append(date, ' ' + item.harvest_time.slice(11))
+            row.insertCell().append(stamp)
+            row.insertCell().append(countdown(item.harvest_time))
+          }
+          calibrate(now, start)
+          el('notice').textContent = rows.rows.length ? '' : '还没有收菜记录'
+          el('more').hidden = !more
+        } catch {
+          if (controller === reading) el('notice').textContent = '读取失败，请点击刷新重试'
+        } finally {
+          clearTimeout(timer)
+          if (controller === reading) el('refresh').disabled = el('more').disabled = false
+        }
+      }
+      function home() {
+        clearEditor()
+        el('unlock').reset()
+        el('register').reset()
+        if (el('code').type === 'text') el('eye').click()
+        el('entryError').textContent = el('codeError').textContent = ''
+        show('home')
+        document.querySelector('h1').focus()
+        refresh()
+      }
+      el('refresh').onclick = () => refresh()
+      el('more').onclick = () => refresh(true)
+      el('view').onclick = home
+      document.querySelectorAll('.back').forEach((button) => (button.onclick = home))
+      if (!followLink()) refresh()
+      el('eye').onclick = () => {
+        const visible = el('code').type === 'password'
+        el('code').type = visible ? 'text' : 'password'
+        el('eye').setAttribute('aria-pressed', String(visible))
+        el('eye').setAttribute('aria-label', visible ? '隐藏填写码' : '显示填写码')
+      }
+      async function send(url, data, form, message, onSuccess) {
+        const button = form.querySelector('.primary')
+        if (button.disabled) return
+        const label = button.innerHTML
+        const back = form.parentElement.querySelector('.back')
+        back.disabled = true
+        button.disabled = true
+        button.textContent = '请稍候…'
+        message.textContent = ''
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+            signal: AbortSignal.timeout(15000),
+          })
+          const result = await response.json()
+          if (response.ok) onSuccess(result)
+          else if (response.status === 403) {
+            access = ''
+            show('gate')
+            el('codeError').textContent = result.error
+            el('code').select()
+          } else message.textContent = result.error || '暂时无法处理，请稍后重试'
+        } catch {
+          message.textContent = '连接失败，请检查网络后重试'
+        } finally {
+          button.innerHTML = label
+          button.disabled = back.disabled = false
+        }
+      }
+      el('unlock').onsubmit = (event) => {
+        event.preventDefault()
+        const code = el('code').value.trim()
+        const start = Date.now()
+        send('/verify', { code }, event.target, el('codeError'), (result) => {
+          calibrate(result.now, start)
+          fields = result.fields
+          version = result.version
+          fieldInputs(el('custom'), fields)
+          access = code
+          el('code').value = ''
+          if (el('code').type === 'text') el('eye').click()
+          if (!el('date').value) fillHarvestTime(nextMonth(localTime()))
+          requestId ??= crypto.randomUUID()
+          draftToken = (crypto.randomUUID() + crypto.randomUUID()).replaceAll('-', '')
+          show('entry')
+          el('register').querySelector('input,select,textarea').focus()
+        })
+      }
+      function nextMonth(beijingTime) {
+        // Work on Beijing calendar fields directly, independent of the device's time zone.
+        const date = new Date(beijingTime + 'Z')
+        const day = date.getUTCDate()
+        date.setUTCMonth(date.getUTCMonth() + 2, 0)
+        date.setUTCDate(Math.min(day, date.getUTCDate()))
+        return date.toISOString().slice(0, 19)
+      }
+      function fillHarvestTime(value) {
+        el('date').value = value.slice(0, 10)
+        value
+          .slice(11)
+          .split(':')
+          .forEach((part, i) => (clock[i].value = part))
+        el('entryError').textContent = ''
+      }
+      el('now').onclick = () => fillHarvestTime(localTime())
+      clock.forEach((input, i) => {
+        input.onfocus = () => input.select()
+        input.onblur = () => {
+          if (input.value) input.value = input.value.padStart(2, '0')
+        }
+        input.oninput = () => {
+          input.value = input.value.replace(/[^0-9]/g, '')
+          if (input.value.length === 2 && i < 2) clock[i + 1].focus()
+        }
+      })
+      el('register').onsubmit = (event) => {
+        event.preventDefault()
+        const values = getValues(fields)
+        const bad = clock.find(
+          (input, i) => !input.value || Number(input.value) > (i === 0 ? 23 : 59)
+        )
+        if (bad) {
+          el('entryError').textContent = '时间范围为 00:00:00 至 23:59:59'
+          bad.focus()
+          return
+        }
+        const time =
+          el('date').value + ' ' + clock.map((input) => input.value.padStart(2, '0')).join(':')
+        const editing = !!editToken
+        const auth = editing
+          ? { token: editToken, rev: editRevision }
+          : { code: access, token: draftToken, id: requestId }
+        send(
+          editing ? '/amend' : '/submit',
+          { ...auth, ...values, time, version },
+          event.target,
+          el('entryError'),
+          (result) => {
+            access = ''
+            requestId = null
+            editToken = auth.token
+            editTag = result.tag
+            const kept = remember(editTag, editToken)
+            el('done').querySelector('h2').textContent = editing ? '修改成功' : '登记成功'
+            el('linkNote').textContent =
+              (kept ? '可在本浏览器的清单中直接修改。' : '请复制并保存链接，离开后需凭链接修改。') +
+              '链接仅供本人使用，请勿转发。'
+            const receipt = el('receipt')
+            receipt.replaceChildren()
+            function line(label, value) {
+              const row = dom('div')
+              row.append(dom('dt', label), dom('dd', value))
+              receipt.append(row)
+            }
+            fields.forEach((f) =>
+              line(f.label, (f.key === 'grower' ? values.name : values.extra[f.key]) || '—')
+            )
+            line('收菜时间', time)
+            line('剩余时间', '')
+            receipt.lastChild.lastChild.append(countdown(time))
+            tick()
+            el('register').reset()
+            el('custom').replaceChildren()
+            show('done')
+            el('done').querySelector('h2').focus()
+          }
+        )
+      }
+      el('start').onclick = el('again').onclick = () => {
+        clearEditor()
+        show('gate')
+        el('code').focus()
+      }
+    </script>
+  </body>
+</html>
