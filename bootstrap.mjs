@@ -25,3 +25,4 @@ if (import.meta.main) {
     '已生成 private/admin-password.txt 和 private/init-admin.sql。仅供首次部署使用，请勿分享。'
   )
 }
+

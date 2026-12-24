@@ -63,3 +63,4 @@ if (import.meta.main) {
     console.log('临时管理密码', password)
   })
 }
+

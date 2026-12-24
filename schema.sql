@@ -17,3 +17,4 @@ CREATE TABLE IF NOT EXISTS app_state (
   value TEXT NOT NULL,
   expiry INTEGER
 );
+

@@ -10,3 +10,4 @@ command = "node build.mjs"
 binding = "DB"
 database_name = "harvest-register"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+

@@ -96,3 +96,4 @@ async function copyPrivateLink(token, input, status) {
     status.textContent = '请手动复制选中的链接'
   }
 }
+
