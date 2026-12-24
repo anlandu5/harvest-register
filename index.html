@@ -44,7 +44,7 @@
         box-shadow:
           0 5px var(--ink),
           0 18px 42px #61430c12;
-        overflow: hidden;
+        overflow: clip;
       }
       .garden {
         display: block;
@@ -296,7 +296,6 @@
       }
       .tools button,
       .back,
-      #more,
       #again {
         color: var(--green);
         font-size: 14px;
@@ -308,13 +307,11 @@
         height: 15px;
       }
       .back,
-      #more,
       #again {
         margin: 10px auto 0;
       }
       .tablewrap {
-        max-height: clamp(228px, 43svh, 475px);
-        overflow: auto;
+        overflow: visible;
         border-block: 1px solid #d7decd;
       }
       table {
@@ -408,7 +405,7 @@
         }
       }
       main:has(#home:not([hidden])) {
-        width: min(572px, 100%);
+        width: min(780px, 100%);
       }
       #home {
         padding-inline: clamp(14px, 4vw, 27px);
@@ -566,6 +563,83 @@
       #editWait p {
         margin: 18px 0;
       }
+
+      body:has(#home:not([hidden])) {
+        align-items: start;
+        padding-block: 18px 28px;
+      }
+      main:has(#home:not([hidden])) .garden {
+        height: clamp(96px, 18vw, 156px);
+      }
+      .lists {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 14px;
+        background: #eef1e5;
+        margin-bottom: 12px;
+      }
+      .lists button {
+        flex: 1;
+        min-height: 38px;
+        border-radius: 10px;
+        color: #526449;
+        font-size: 15px;
+        gap: 7px;
+      }
+      .lists [aria-pressed='true'] {
+        color: white;
+        background: var(--green);
+      }
+      .lists span {
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        min-width: 23px;
+        padding: 1px 6px;
+        border-radius: 20px;
+        background: #203e3010;
+      }
+      .lists [aria-pressed='true'] span {
+        background: #ffffff30;
+      }
+      th {
+        z-index: 1;
+      }
+      .tools {
+        margin-block: 6px;
+      }
+      #home {
+        padding-block: 18px 22px;
+      }
+      th,
+      td {
+        padding-block: 8px;
+      }
+      @media (min-width: 660px) {
+        time span {
+          display: inline;
+          font-size: 14px;
+        }
+        th:nth-last-child(2),
+        td:nth-last-child(2) {
+          width: 205px;
+        }
+        th:last-child,
+        td:last-child {
+          width: 181px;
+        }
+        td small {
+          display: inline;
+          margin-left: 10px;
+          color: #556850;
+        }
+        td strong {
+          display: inline;
+        }
+        .own {
+          margin-left: 10px;
+        }
+      }
       #reviewLink {
         margin: 10px auto 0;
         color: var(--green);
@@ -589,20 +663,27 @@
             <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6" /></svg>刷新
           </button>
         </div>
+        <div class="lists" role="group" aria-label="收菜状态">
+          <button id="pending" aria-pressed="true" aria-controls="rows">
+            待收菜 <span id="pendingCount">—</span>
+          </button>
+          <button id="expired" aria-pressed="false" aria-controls="rows">
+            已到期 <span id="expiredCount">—</span>
+          </button>
+        </div>
         <div class="tablewrap">
           <table aria-label="大家的收菜记录">
             <thead>
               <tr>
                 <th scope="col" id="who">种菜人</th>
                 <th scope="col" aria-sort="ascending">收菜时间 ↑</th>
-                <th scope="col">剩余时间</th>
+                <th scope="col" id="timeHeading">剩余时间</th>
               </tr>
             </thead>
             <tbody id="rows"></tbody>
           </table>
           <p id="notice" role="status">正在读取收菜记录…</p>
         </div>
-        <button id="more" hidden>加载更多</button>
       </section>
       <section id="editWait" hidden>
         <h2>修改登记</h2>
@@ -696,8 +777,7 @@
     <script>
       /*shared*/
       let version,
-        fields = [],
-        loadedVersion
+        fields = []
       const clock = Array.from(document.querySelectorAll('.time input'))
       const show = (id) => {
         for (const section of document.querySelectorAll('section'))
@@ -800,64 +880,135 @@
       el('reviewLink').onclick = () =>
         copyPrivateLink(editToken, el('manualEdit'), el('savingNote'))
       window.addEventListener('hashchange', followLink)
-      let reading
-      async function refresh(append = false) {
+
+      let reading,
+        expiryTimer,
+        list,
+        loadMessage = '',
+        showExpired = false
+
+      // The API returns both groups together, sorted by Beijing time, 50 rows at a time.
+      async function readList(requestPage, progress) {
+        const items = []
+        let first
+        for (;;) {
+          const page = await requestPage(items.length)
+          first ??= page
+          if (page.version !== first.version) throw new Error('表单已更新')
+          items.push(...page.items)
+          if (!page.more) return { items, fields: first.fields }
+          if (!page.items.length) throw new Error('分页异常')
+          progress(items.length)
+        }
+      }
+
+      function partition(items, now) {
+        const next = items.findIndex((item) => item.due > now)
+        const split = next < 0 ? items.length : next
+        return { pending: items.slice(split), expired: items.slice(0, split) }
+      }
+
+      function renderList() {
+        clearTimeout(expiryTimer)
+        const rows = el('rows')
+        el('pending').setAttribute('aria-pressed', String(!showExpired))
+        el('expired').setAttribute('aria-pressed', String(showExpired))
+        el('timeHeading').textContent = showExpired ? '状态' : '剩余时间'
+        if (!list) return
+        const { fields: visible } = list
+        const { pending, expired } = partition(list.items, nowMs())
+        el('pendingCount').textContent = pending.length
+        el('expiredCount').textContent = expired.length
+        const items = showExpired ? expired : pending
+        el('who').textContent =
+          visible.length === 1 ? visible[0].label : visible.length ? '登记信息' : '序号'
+        rows.replaceChildren()
+        for (const item of items) {
+          const row = rows.insertRow()
+          const info = row.insertCell()
+          if (!visible.length) info.textContent = rows.rows.length
+          visible.forEach((f, i) => {
+            const value = item.values[f.key] || '—'
+            info.append(
+              dom(
+                i ? 'small' : 'strong',
+                (visible.length > 1 && f.key !== 'grower' ? f.label + '：' : '') + value
+              )
+            )
+          })
+          const token = savedToken(item.tag)
+          if (token) {
+            const edit = dom('button', '修改登记', 'own')
+            edit.onclick = () => openMine(token)
+            info.append(edit)
+          }
+          const stamp = document.createElement('time')
+          stamp.dateTime = item.harvest_time.replace(' ', 'T') + '+08:00'
+          const date = document.createElement('span')
+          date.textContent = item.harvest_time.slice(0, 10)
+          stamp.append(date, ' ' + item.harvest_time.slice(11))
+          row.insertCell().append(stamp)
+          row
+            .insertCell()
+            .append(showExpired ? dom('strong', '可收菜', 'ready') : countdown(item.harvest_time))
+        }
+        tick()
+        el('notice').textContent =
+          loadMessage || (items.length ? '' : showExpired ? '暂无已到期记录' : '暂无待收菜记录')
+        // A single timer moves all rows due at this second. Long waits exceed a browser timer's range.
+        if (pending.length) {
+          const delay = Math.min(2147483647, Math.max(1, pending[0].due - nowMs() + 1))
+          expiryTimer = setTimeout(renderList, delay)
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) renderList()
+      })
+      for (const id of ['pending', 'expired']) {
+        el(id).onclick = () => {
+          showExpired = id === 'expired'
+          renderList()
+        }
+      }
+
+      async function refresh() {
         reading?.abort()
         const controller = (reading = new AbortController())
-        const timer = setTimeout(() => controller.abort(), 15000)
-        const rows = el('rows')
-        const offset = append ? rows.rows.length : 0
-        el('refresh').disabled = el('more').disabled = true
-        el('notice').textContent = rows.rows.length ? '' : '正在读取收菜记录…'
+        el('refresh').disabled = true
+        const message = (value) => {
+          if (controller === reading) el('notice').textContent = loadMessage = value
+        }
+        message('正在读取收菜记录…')
         try {
-          const start = Date.now()
-          const response = await fetch('/harvests?offset=' + offset, { signal: controller.signal })
-          if (!response.ok) throw new Error()
-          const { items, more, now, fields: visible, version: v } = await response.json()
+          const result = await readList(
+            async (offset) => {
+              const timer = setTimeout(() => controller.abort(), 15000)
+              try {
+                const start = Date.now()
+                const response = await fetch('/harvests?offset=' + offset, {
+                  signal: controller.signal,
+                })
+                if (!response.ok) throw new Error()
+                const page = await response.json()
+                if (controller !== reading) throw new Error()
+                if (!offset) calibrate(page.now, start)
+                return page
+              } finally {
+                clearTimeout(timer)
+              }
+            },
+            (count) => message('已读取 ' + count + ' 条，正在加载剩余记录…')
+          )
           if (controller !== reading) return
-          if (append && v !== loadedVersion) return refresh()
-          loadedVersion = v
-          el('who').textContent =
-            visible.length === 1 ? visible[0].label : visible.length ? '登记信息' : '序号'
-          if (!append) {
-            rows.replaceChildren()
-            document.querySelector('.tablewrap').scrollTop = 0
-          }
-          for (const item of items) {
-            const row = rows.insertRow()
-            const info = row.insertCell()
-            if (!visible.length) info.textContent = rows.rows.length
-            visible.forEach((f, i) => {
-              const value = item.values[f.key] || '—'
-              info.append(
-                dom(
-                  i ? 'small' : 'strong',
-                  (visible.length > 1 && f.key !== 'grower' ? f.label + '：' : '') + value
-                )
-              )
-            })
-            const token = savedToken(item.tag)
-            if (token) {
-              const edit = dom('button', '修改登记', 'own')
-              edit.onclick = () => openMine(token)
-              info.append(edit)
-            }
-            const stamp = document.createElement('time')
-            stamp.dateTime = item.harvest_time.replace(' ', 'T') + '+08:00'
-            const date = document.createElement('span')
-            date.textContent = item.harvest_time.slice(0, 10)
-            stamp.append(date, ' ' + item.harvest_time.slice(11))
-            row.insertCell().append(stamp)
-            row.insertCell().append(countdown(item.harvest_time))
-          }
-          calibrate(now, start)
-          el('notice').textContent = rows.rows.length ? '' : '还没有收菜记录'
-          el('more').hidden = !more
+          for (const item of result.items) item.due = stampMs(item.harvest_time)
+          list = result
+          message('')
+          renderList()
         } catch {
-          if (controller === reading) el('notice').textContent = '读取失败，请点击刷新重试'
+          message('读取失败，请点击刷新重试')
         } finally {
-          clearTimeout(timer)
-          if (controller === reading) el('refresh').disabled = el('more').disabled = false
+          if (controller === reading) el('refresh').disabled = false
         }
       }
       function home() {
@@ -871,7 +1022,7 @@
         refresh()
       }
       el('refresh').onclick = () => refresh()
-      el('more').onclick = () => refresh(true)
+
       el('view').onclick = home
       document.querySelectorAll('.back').forEach((button) => (button.onclick = home))
       if (!followLink()) refresh()
@@ -985,6 +1136,7 @@
             requestId = null
             editToken = auth.token
             editTag = result.tag
+            showExpired = stampMs(time) <= nowMs()
             const kept = remember(editTag, editToken)
             el('done').querySelector('h2').textContent = editing ? '修改成功' : '登记成功'
             el('linkNote').textContent =

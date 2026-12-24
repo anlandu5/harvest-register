@@ -28,6 +28,42 @@ try {
   assert.equal(nextMonth('2028-01-31T14:05:06'), '2028-02-29T14:05:06')
   assert.equal(nextMonth('2027-01-31T14:05:06'), '2027-02-28T14:05:06')
   assert.equal(nextMonth('2027-12-31T23:59:59'), '2028-01-31T23:59:59')
+
+  // Exercise the same page aggregation and boundary logic as the public list.
+  const { readList, partition } = runInNewContext(
+    page.slice(page.indexOf('async function readList('), page.indexOf('function renderList(')) +
+      '\n;({readList,partition})'
+  )
+  const data = Array.from({ length: 128 }, (_, i) => ({ due: Math.floor(i / 2) }))
+  const offsets = []
+  const full = await readList(
+    async (offset) => {
+      offsets.push(offset)
+      return {
+        items: data.slice(offset, offset + 50),
+        more: offset + 50 < data.length,
+        version: '1',
+        fields: [],
+      }
+    },
+    () => {}
+  )
+  assert.deepEqual(offsets, [0, 50, 100])
+  assert.equal(full.items.length, 128)
+  assert.equal(partition(full.items, -1).expired.length, 0)
+  assert.equal(partition(full.items, 24).pending.length, 78)
+  const split = partition(full.items, 25)
+  assert.equal(split.expired.length, 52)
+  assert.equal(split.pending[0].due, 26)
+  assert.equal(split.pending.length, 76)
+  assert.equal(partition(full.items, 63).pending.length, 0)
+  assert.equal(partition([], 0).pending.length, 0)
+  await assert.rejects(
+    readList(
+      async (offset) => ({ version: String(offset), items: [{}], more: true }),
+      () => {}
+    )
+  )
   let cookie = ''
   const post = async (path, body = {}, expected = 200) => {
     const res = await fetch(root + path, {
