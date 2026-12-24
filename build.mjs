@@ -17,4 +17,3 @@ export const bundle =
   html('admin.html') +
   ';\n'
 writeFileSync(new URL('worker.mjs', import.meta.url), bundle)
-

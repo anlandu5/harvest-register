@@ -364,4 +364,3 @@ async function manage(path, data, request, db, defaultCode) {
   }
   return json({ ok: true })
 }
-
