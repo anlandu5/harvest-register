@@ -233,7 +233,21 @@ try {
   const veg = { ...field('蔬菜', 'select', true, true), options: ['番茄', '白菜'] }
   const note = field('备注', 'memo', false, false)
 
-  fields = fields.concat(veg, note)
+  const email = field('邮箱', 'text', false, true)
+  const address = 'abcdefgh' + '@example.com'
+  const masked = 'abc*****@example.com'
+  const publicValue = runInNewContext(
+    fs.readFileSync(new URL('./public-value.js', import.meta.url), 'utf8') + '\npublicValue'
+  )
+  assert.equal(publicValue('邮箱', address), masked)
+  assert.equal(publicValue('邮箱', 'abc@example.com'), '*****@example.com')
+  assert.equal(publicValue('邮箱', '12345@example.com'), '*****@example.com')
+  assert.equal(publicValue('E-mail', 'a12345@example.com'), 'a*****@example.com')
+  assert.equal(publicValue('邮件地址', ''), '')
+  assert.equal(publicValue('种菜人', '小青'), '小青')
+  assert.equal(publicValue('邮箱', 'missing-domain'), '*****')
+  assert.equal(publicValue('备注', address + '；' + address), masked + '；' + masked)
+  fields = fields.concat(veg, note, email)
   await admin('fields', { fields, version })
   version = (await admin('list')).version
   await post('/verify', { code: crypto.randomUUID() }, 403)
@@ -247,12 +261,18 @@ try {
     time: '2022-01-01 01:02:03',
   }
   await post('/submit', test, 400)
-  test.extra = { [veg.key]: '白菜', [note.key]: 'private-testing' }
+  test.extra = { [veg.key]: '白菜', [note.key]: 'private-testing', [email.key]: address }
   await post('/submit', test)
   await post('/submit', { ...test, id: crypto.randomUUID(), time: '9998-01-01 00:00:00' })
   assert(!JSON.stringify(await pub()).includes('private-testing'))
   assert(!JSON.stringify(await pub()).includes('备注'))
   assert.equal((await pub()).items[0].values[veg.key], '白菜')
+  const publicList = await pub()
+  assert.equal(publicList.items[0].values[email.key], masked)
+  assert(!JSON.stringify(publicList).includes(address))
+  const offsetList = await (await fetch(root + '/harvests?offset=1')).json()
+  assert.equal(offsetList.items[0].values[email.key], masked)
+  assert(!JSON.stringify(offsetList).includes(address))
   await admin('edit', {
     version,
     uid: test.id,
@@ -261,6 +281,7 @@ try {
     extra: test.extra,
   })
   let { items } = await admin('list')
+  assert.equal(items[0].extra[email.key], address)
   assert.equal(items[0].grower, '=2+2')
   const workbook = runInNewContext(
     fs.readFileSync(new URL('./excel.js', import.meta.url), 'utf8') + '\nworkbook',
@@ -308,6 +329,7 @@ try {
   await post('/mine', { token: receipt.tag }, 404)
   await post('/amend', { ...fresh, token: undefined }, 404)
   const mine = await post('/mine', { token })
+  assert.equal(mine.item.extra[email.key], address)
   assert.equal(mine.item.extra[note.key], 'private-testing')
   const change = {
     ...fresh,

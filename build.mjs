@@ -20,6 +20,7 @@ for (const [key, value] of Object.entries(snapshot.regions)) {
 function html(file) {
   const source = read(file)
     .replace('<!--garden-->', () => read('garden.svg'))
+    .replace('/*public-value*/', () => read('public-value.js'))
     .replace('/*pricing*/', () => read('pricing.js'))
     .replace('__TEAM_PRICE_BOOK__', () => JSON.stringify(book))
     .replace('__FX_BACKUP__', () => JSON.stringify(backup))
@@ -29,6 +30,8 @@ function html(file) {
 }
 export const bundle =
   read('server.mjs') +
+  '\n' +
+  read('public-value.js') +
   '\n' +
   read('api.js') +
   '\nconst fxBackup = ' +

@@ -933,6 +933,7 @@
     </main>
     <script>
       /*shared*/
+      /*public-value*/
       /*pricing*/
       let version,
         fields = []
@@ -1355,7 +1356,7 @@
               receipt.append(row)
             }
             fields.forEach((f) =>
-              line(f.label, (f.key === 'grower' ? values.name : values.extra[f.key]) || '—')
+              line(f.label, publicValue(f.label, f.key === 'grower' ? values.name : values.extra[f.key]) || '—')
             )
             line('收菜时间', time)
             line('剩余时间', '')

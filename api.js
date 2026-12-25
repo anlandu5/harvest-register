@@ -179,7 +179,10 @@ async function publicRows(db, url) {
     results.slice(0, 50).map(async (r) => {
       const extra = JSON.parse(r.extra)
       const values = Object.fromEntries(
-        visible.map((f) => [f.key, f.key === 'grower' ? r.grower : extra[f.key] || ''])
+        visible.map((f) => [
+          f.key,
+          publicValue(f.label, f.key === 'grower' ? r.grower : extra[f.key]),
+        ])
       )
       return {
         harvest_time: r.harvest_time,
