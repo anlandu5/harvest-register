@@ -640,6 +640,120 @@
           margin-left: 10px;
         }
       }
+
+      main:has(#home:not([hidden]) table.split) {
+        width: min(980px, 100%);
+      }
+      @media (min-width: 660px) {
+        table.split .detail {
+          width: 100px;
+        }
+      }
+      table.split .detail {
+        text-align: center;
+      }
+      table.split td.detail {
+        font-weight: 550;
+      }
+      table.split td:first-child {
+        min-width: 0;
+      }
+      @media (min-width: 660px) and (max-width: 940px) {
+        table.split :is(th, td).detail {
+          width: 88px;
+        }
+        table.split :is(th, td):nth-last-child(2) {
+          width: 118px;
+        }
+        table.split :is(th, td):last-child {
+          width: 117px;
+        }
+        table.split time span {
+          display: block;
+          font-size: 13px;
+        }
+        table.split td small {
+          display: block;
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 659px) {
+        /* Keep the contact details on their own line above the aligned columns. */
+        table.split,
+        table.split tbody {
+          display: block;
+        }
+        table.split thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        table.split tbody tr {
+          display: grid;
+          grid-template-columns: repeat(var(--details), minmax(0, 1fr)) minmax(82px, 1.3fr) minmax(
+              78px,
+              1.2fr
+            );
+          padding: 12px 0;
+          align-items: start;
+        }
+        table.split tr + tr {
+          border-top: 1px dashed var(--line);
+        }
+        table.split tbody td {
+          width: auto;
+          border: 0;
+          padding: 0 2px;
+          font-size: 14px;
+          min-width: 0;
+        }
+        table.split tbody td:first-child {
+          grid-column: 1/-1;
+          margin-bottom: 8px;
+        }
+        table.split td:first-child strong {
+          font-size: 16px;
+        }
+        table.split td small {
+          color: #556850;
+          margin: 2px 0 0;
+        }
+        table.split td:nth-child(2) {
+          text-align: left;
+        }
+        table.split td[data-label]::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 3px;
+          font-size: 12px;
+          color: #61705e;
+          font-weight: 500;
+        }
+        table.split time span {
+          font-size: 12px;
+        }
+        table.split .countdown,
+        table.split time {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 360px) {
+        table.split tbody tr {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 8px;
+        }
+        table.split tbody td:first-child {
+          margin-bottom: 0;
+        }
+        table.split tbody td:nth-child(even) {
+          text-align: left;
+        }
+        table.split tbody td:nth-child(odd):not(:first-child) {
+          text-align: right;
+        }
+      }
       #reviewLink {
         margin: 10px auto 0;
         color: var(--green);
@@ -908,6 +1022,23 @@
         return { pending: items.slice(split), expired: items.slice(0, split) }
       }
 
+      function publicColumns(visible) {
+        // Only pick from fields the server already marks public.
+        const inline = [...visible]
+        const details = []
+        for (const label of ['国家地区', 'team类型']) {
+          const i = inline.findIndex(
+            (field) =>
+              field.label
+                .normalize('NFKC')
+                .replace(/[\s/、]+/g, '')
+                .toLowerCase() === label
+          )
+          if (i >= 0) details.push(inline.splice(i, 1)[0])
+        }
+        return { inline, details }
+      }
+
       function renderList() {
         clearTimeout(expiryTimer)
         const rows = el('rows')
@@ -920,19 +1051,33 @@
         el('pendingCount').textContent = pending.length
         el('expiredCount').textContent = expired.length
         const items = showExpired ? expired : pending
-        el('who').textContent =
-          visible.length === 1 ? visible[0].label : visible.length ? '登记信息' : '序号'
+
+        const { inline, details } = publicColumns(visible)
+        const who = el('who')
+        who.textContent =
+          inline.length === 1 ? inline[0].label : inline.length ? '登记信息' : '序号'
+        const table = rows.closest('table')
+        table.classList.toggle('split', details.length > 0)
+        table.style.setProperty('--details', String(details.length))
+        const header = who.parentElement
+        header.querySelectorAll('.detail').forEach((cell) => cell.remove())
+        const timeColumn = who.nextElementSibling
+        for (const field of details) {
+          const cell = dom('th', field.label, 'detail')
+          cell.scope = 'col'
+          header.insertBefore(cell, timeColumn)
+        }
         rows.replaceChildren()
         for (const item of items) {
           const row = rows.insertRow()
           const info = row.insertCell()
-          if (!visible.length) info.textContent = rows.rows.length
-          visible.forEach((f, i) => {
+          if (!inline.length) info.textContent = rows.rows.length
+          inline.forEach((f, i) => {
             const value = item.values[f.key] || '—'
             info.append(
               dom(
                 i ? 'small' : 'strong',
-                (visible.length > 1 && f.key !== 'grower' ? f.label + '：' : '') + value
+                (inline.length > 1 && f.key !== 'grower' ? f.label + '：' : '') + value
               )
             )
           })
@@ -942,15 +1087,26 @@
             edit.onclick = () => openMine(token)
             info.append(edit)
           }
+
+          for (const field of details) {
+            const cell = row.insertCell()
+            cell.className = 'detail'
+            cell.dataset.label = field.label
+            cell.textContent = item.values[field.key] || '—'
+          }
           const stamp = document.createElement('time')
           stamp.dateTime = item.harvest_time.replace(' ', 'T') + '+08:00'
           const date = document.createElement('span')
           date.textContent = item.harvest_time.slice(0, 10)
           stamp.append(date, ' ' + item.harvest_time.slice(11))
-          row.insertCell().append(stamp)
-          row
-            .insertCell()
-            .append(showExpired ? dom('strong', '可收菜', 'ready') : countdown(item.harvest_time))
+          const when = row.insertCell()
+          when.dataset.label = '收菜时间 ↑'
+          when.append(stamp)
+          const status = row.insertCell()
+          status.dataset.label = el('timeHeading').textContent
+          status.append(
+            showExpired ? dom('strong', '可收菜', 'ready') : countdown(item.harvest_time)
+          )
         }
         tick()
         el('notice').textContent =

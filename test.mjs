@@ -30,10 +30,27 @@ try {
   assert.equal(nextMonth('2027-12-31T23:59:59'), '2028-01-31T23:59:59')
 
   // Exercise the same page aggregation and boundary logic as the public list.
-  const { readList, partition } = runInNewContext(
+  const { readList, partition, publicColumns } = runInNewContext(
     page.slice(page.indexOf('async function readList('), page.indexOf('function renderList(')) +
-      '\n;({readList,partition})'
+      '\n;({readList,partition,publicColumns})'
   )
+  const fieldsForList = ['种菜人', 'Team类型', '邮箱', '国家地区'].map((label, key) => ({
+    label,
+    key,
+  }))
+  const picked = publicColumns(fieldsForList)
+  assert.deepEqual(
+    Array.from(picked.inline, (f) => f.key),
+    [0, 2]
+  )
+  assert.deepEqual(
+    Array.from(picked.details, (f) => f.key),
+    [3, 1]
+  )
+  assert.equal(fieldsForList.length, 4)
+  assert.equal(publicColumns([{ label: '国家/地区' }, { label: 'TEAM 类型' }]).details.length, 2)
+  assert.equal(publicColumns([{ label: '邮箱' }]).details.length, 0)
+  assert.equal(publicColumns([]).details.length, 0)
   const data = Array.from({ length: 128 }, (_, i) => ({ due: Math.floor(i / 2) }))
   const offsets = []
   const full = await readList(
