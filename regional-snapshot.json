@@ -1,0 +1,2449 @@
+{
+  "source": "https://gptsub.linusx.dev/",
+  "paths": [
+    "/api/proxy/countries",
+    "/api/proxy/configs/{code}"
+  ],
+  "capturedAt": "2026-12-25T12:04:23.764Z",
+  "billing": "monthly",
+  "regions": {
+    "AD": {
+      "region": "安道尔",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "AE": {
+      "region": "阿拉伯联合酋长国",
+      "currency": "AED",
+      "taxPercent": 5,
+      "team": {
+        "amount": 92,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 92
+    },
+    "AF": {
+      "region": "阿富汗",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AG": {
+      "region": "安提瓜和巴布达",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AI": {
+      "region": "安圭拉",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AL": {
+      "region": "阿尔巴尼亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AM": {
+      "region": "亚美尼亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AO": {
+      "region": "安哥拉",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AQ": {
+      "region": "南极洲",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AR": {
+      "region": "阿根廷",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AS": {
+      "region": "美属萨摩亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AT": {
+      "region": "奥地利",
+      "currency": "EUR",
+      "taxPercent": 20,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.67,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.666666666666668
+    },
+    "AU": {
+      "region": "澳大利亚",
+      "currency": "AUD",
+      "taxPercent": 10,
+      "team": {
+        "amount": 35,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 35
+    },
+    "AW": {
+      "region": "阿鲁巴",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "AX": {
+      "region": "奥兰群岛",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "AZ": {
+      "region": "阿塞拜疆",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BA": {
+      "region": "波斯尼亚和黑塞哥维那",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BB": {
+      "region": "巴巴多斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BD": {
+      "region": "孟加拉国",
+      "currency": "USD",
+      "taxPercent": 15,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BE": {
+      "region": "比利时",
+      "currency": "EUR",
+      "taxPercent": 21,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.49,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.487603305785125
+    },
+    "BF": {
+      "region": "布基纳法索",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BG": {
+      "region": "保加利亚",
+      "currency": "EUR",
+      "taxPercent": 20,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.67,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.666666666666668
+    },
+    "BH": {
+      "region": "巴林",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BI": {
+      "region": "布隆迪",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BJ": {
+      "region": "贝宁",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BL": {
+      "region": "圣巴泰勒米",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BM": {
+      "region": "百慕大",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BN": {
+      "region": "文莱",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BO": {
+      "region": "玻利维亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BQ": {
+      "region": "荷属加勒比区",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BR": {
+      "region": "巴西",
+      "currency": "BRL",
+      "taxPercent": 0,
+      "team": {
+        "amount": 130,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 130
+    },
+    "BS": {
+      "region": "巴哈马",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BT": {
+      "region": "不丹",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BW": {
+      "region": "博茨瓦纳",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "BZ": {
+      "region": "伯利兹",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CA": {
+      "region": "加拿大",
+      "currency": "CAD",
+      "taxPercent": null,
+      "team": {
+        "amount": 34,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 34
+    },
+    "CD": {
+      "region": "刚果（金）",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CF": {
+      "region": "中非共和国",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CG": {
+      "region": "刚果（布）",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CH": {
+      "region": "瑞士",
+      "currency": "CHF",
+      "taxPercent": 8.1,
+      "team": {
+        "amount": 19,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 19
+    },
+    "CI": {
+      "region": "科特迪瓦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CK": {
+      "region": "库克群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CL": {
+      "region": "智利",
+      "currency": "CLP",
+      "taxPercent": 19,
+      "team": {
+        "amount": 21600,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21600
+    },
+    "CM": {
+      "region": "喀麦隆",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CO": {
+      "region": "哥伦比亚",
+      "currency": "COP",
+      "taxPercent": 0,
+      "team": {
+        "amount": 91400,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 91400
+    },
+    "CR": {
+      "region": "哥斯达黎加",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CV": {
+      "region": "佛得角",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CW": {
+      "region": "库拉索",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "CY": {
+      "region": "塞浦路斯",
+      "currency": "EUR",
+      "taxPercent": 19,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.85,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.84873949579832
+    },
+    "CZ": {
+      "region": "捷克",
+      "currency": "CZK",
+      "taxPercent": 21,
+      "team": {
+        "amount": 510,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 510
+    },
+    "DE": {
+      "region": "德国",
+      "currency": "EUR",
+      "taxPercent": 19,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.85,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.84873949579832
+    },
+    "DJ": {
+      "region": "吉布提",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "DK": {
+      "region": "丹麦",
+      "currency": "DKK",
+      "taxPercent": 25,
+      "team": {
+        "amount": 160,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 160
+    },
+    "DM": {
+      "region": "多米尼克",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "DO": {
+      "region": "多米尼加共和国",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "DZ": {
+      "region": "阿尔及利亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "EC": {
+      "region": "厄瓜多尔",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "EE": {
+      "region": "爱沙尼亚",
+      "currency": "EUR",
+      "taxPercent": 24,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 20.97,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 20.967741935483872
+    },
+    "EG": {
+      "region": "埃及",
+      "currency": "EGP",
+      "taxPercent": 14,
+      "team": {
+        "amount": 1150,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 1150
+    },
+    "ER": {
+      "region": "厄立特里亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "ES": {
+      "region": "西班牙",
+      "currency": "EUR",
+      "taxPercent": 21,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.49,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.487603305785125
+    },
+    "ET": {
+      "region": "埃塞俄比亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "EU": {
+      "region": "欧盟",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive"
+      },
+      "monthlyNet": null
+    },
+    "FI": {
+      "region": "芬兰",
+      "currency": "EUR",
+      "taxPercent": 25.5,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 20.72,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 20.71713147410359
+    },
+    "FJ": {
+      "region": "斐济",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "FK": {
+      "region": "福克兰群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "FM": {
+      "region": "密克罗尼西亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "FO": {
+      "region": "法罗群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "FR": {
+      "region": "法国",
+      "currency": "EUR",
+      "taxPercent": 20,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.67,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.666666666666668
+    },
+    "GA": {
+      "region": "加蓬",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GB": {
+      "region": "英国",
+      "currency": "GBP",
+      "taxPercent": 20,
+      "team": {
+        "amount": 18,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 18
+    },
+    "GD": {
+      "region": "格林纳达",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GE": {
+      "region": "格鲁吉亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GF": {
+      "region": "法属圭亚那",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "GG": {
+      "region": "根西岛",
+      "currency": "GBP",
+      "taxPercent": null,
+      "team": {
+        "amount": 18,
+        "tax": "exclusive",
+        "psp_override": {
+          "amount": 18,
+          "tax": "inclusive"
+        }
+      },
+      "monthlyNet": 18
+    },
+    "GH": {
+      "region": "加纳",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GI": {
+      "region": "直布罗陀",
+      "currency": "GBP",
+      "taxPercent": null,
+      "team": {
+        "amount": 18,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 18
+    },
+    "GL": {
+      "region": "格陵兰",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GM": {
+      "region": "冈比亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GN": {
+      "region": "几内亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GP": {
+      "region": "瓜德罗普",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "GQ": {
+      "region": "赤道几内亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GR": {
+      "region": "希腊",
+      "currency": "EUR",
+      "taxPercent": 24,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 20.97,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 20.967741935483872
+    },
+    "GT": {
+      "region": "危地马拉",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GU": {
+      "region": "关岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GW": {
+      "region": "几内亚比绍",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "GY": {
+      "region": "圭亚那",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "HN": {
+      "region": "洪都拉斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "HR": {
+      "region": "克罗地亚",
+      "currency": "EUR",
+      "taxPercent": 25,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 20.8,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 20.8
+    },
+    "HT": {
+      "region": "海地",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "HU": {
+      "region": "匈牙利",
+      "currency": "HUF",
+      "taxPercent": 27,
+      "team": {
+        "amount": 7950,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 7950
+    },
+    "ID": {
+      "region": "印度尼西亚",
+      "currency": "IDR",
+      "taxPercent": 11,
+      "team": {
+        "amount": 421000,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 421000
+    },
+    "IE": {
+      "region": "爱尔兰",
+      "currency": "EUR",
+      "taxPercent": 23,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.14,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.13821138211382
+    },
+    "IL": {
+      "region": "以色列",
+      "currency": "ILS",
+      "taxPercent": null,
+      "team": {
+        "amount": 78,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 78
+    },
+    "IM": {
+      "region": "马恩岛",
+      "currency": "GBP",
+      "taxPercent": null,
+      "team": {
+        "amount": 18,
+        "tax": "exclusive",
+        "psp_override": {
+          "amount": 18,
+          "tax": "inclusive"
+        }
+      },
+      "monthlyNet": 18
+    },
+    "IN": {
+      "region": "印度",
+      "currency": "INR",
+      "taxPercent": 18,
+      "team": {
+        "amount": 2250,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 2250
+    },
+    "IQ": {
+      "region": "伊拉克",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "IS": {
+      "region": "冰岛",
+      "currency": "EUR",
+      "taxPercent": 24,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "IT": {
+      "region": "意大利",
+      "currency": "EUR",
+      "taxPercent": 22,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.31,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.311475409836067
+    },
+    "JE": {
+      "region": "泽西岛",
+      "currency": "GBP",
+      "taxPercent": null,
+      "team": {
+        "amount": 18,
+        "tax": "exclusive",
+        "psp_override": {
+          "amount": 18,
+          "tax": "inclusive"
+        }
+      },
+      "monthlyNet": 18
+    },
+    "JM": {
+      "region": "牙买加",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "JO": {
+      "region": "约旦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "JP": {
+      "region": "日本",
+      "currency": "JPY",
+      "taxPercent": 10,
+      "team": {
+        "amount": 3850,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 3850
+    },
+    "KE": {
+      "region": "肯尼亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KG": {
+      "region": "吉尔吉斯斯坦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KH": {
+      "region": "柬埔寨",
+      "currency": "USD",
+      "taxPercent": 10,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KI": {
+      "region": "基里巴斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KM": {
+      "region": "科摩罗",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KN": {
+      "region": "圣基茨和尼维斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KR": {
+      "region": "韩国",
+      "currency": "KRW",
+      "taxPercent": 10,
+      "team": {
+        "amount": 36100,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 36100
+    },
+    "KW": {
+      "region": "科威特",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KY": {
+      "region": "开曼群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "KZ": {
+      "region": "哈萨克斯坦",
+      "currency": "KZT",
+      "taxPercent": 16,
+      "team": {
+        "amount": 12300,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 12300
+    },
+    "LA": {
+      "region": "老挝",
+      "currency": "USD",
+      "taxPercent": 10,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "LB": {
+      "region": "黎巴嫩",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "LC": {
+      "region": "圣卢西亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "LI": {
+      "region": "列支敦士登",
+      "currency": "CHF",
+      "taxPercent": 8.1,
+      "team": {
+        "amount": 19,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 19
+    },
+    "LK": {
+      "region": "斯里兰卡",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "LR": {
+      "region": "利比里亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "LS": {
+      "region": "莱索托",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "LT": {
+      "region": "立陶宛",
+      "currency": "EUR",
+      "taxPercent": 21,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.49,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.487603305785125
+    },
+    "LU": {
+      "region": "卢森堡",
+      "currency": "EUR",
+      "taxPercent": 17,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 22.22,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 22.222222222222225
+    },
+    "LV": {
+      "region": "拉脱维亚",
+      "currency": "EUR",
+      "taxPercent": 21,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.49,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.487603305785125
+    },
+    "LY": {
+      "region": "利比亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MA": {
+      "region": "摩洛哥",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MC": {
+      "region": "摩纳哥",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "MD": {
+      "region": "摩尔多瓦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "ME": {
+      "region": "黑山",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "MF": {
+      "region": "法属圣马丁",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "MG": {
+      "region": "马达加斯加",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MH": {
+      "region": "马绍尔群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MK": {
+      "region": "北马其顿",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "ML": {
+      "region": "马里",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MM": {
+      "region": "缅甸",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MN": {
+      "region": "蒙古",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MP": {
+      "region": "北马里亚纳群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MQ": {
+      "region": "马提尼克",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "MR": {
+      "region": "毛里塔尼亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MS": {
+      "region": "蒙特塞拉特",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MT": {
+      "region": "马耳他",
+      "currency": "EUR",
+      "taxPercent": 18,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 22.03,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 22.033898305084747
+    },
+    "MU": {
+      "region": "毛里求斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MV": {
+      "region": "马尔代夫",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MW": {
+      "region": "马拉维",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "MX": {
+      "region": "墨西哥",
+      "currency": "MXN",
+      "taxPercent": 16,
+      "team": {
+        "amount": 430,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 430
+    },
+    "MY": {
+      "region": "马来西亚",
+      "currency": "MYR",
+      "taxPercent": 8,
+      "team": {
+        "amount": 97,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 97
+    },
+    "MZ": {
+      "region": "莫桑比克",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NA": {
+      "region": "纳米比亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NC": {
+      "region": "新喀里多尼亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NE": {
+      "region": "尼日尔",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NF": {
+      "region": "诺福克岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NG": {
+      "region": "尼日利亚",
+      "currency": "NGN",
+      "taxPercent": 8,
+      "team": {
+        "amount": 33600,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 33600
+    },
+    "NI": {
+      "region": "尼加拉瓜",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NL": {
+      "region": "荷兰",
+      "currency": "EUR",
+      "taxPercent": 21,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.49,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.487603305785125
+    },
+    "NO": {
+      "region": "挪威",
+      "currency": "NOK",
+      "taxPercent": 25,
+      "team": {
+        "amount": 240,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 240
+    },
+    "NP": {
+      "region": "尼泊尔",
+      "currency": "USD",
+      "taxPercent": 13,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NR": {
+      "region": "瑙鲁",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NU": {
+      "region": "纽埃",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "NZ": {
+      "region": "新西兰",
+      "currency": "NZD",
+      "taxPercent": 15,
+      "team": {
+        "amount": 41,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 41
+    },
+    "OM": {
+      "region": "阿曼",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PA": {
+      "region": "巴拿马",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PE": {
+      "region": "秘鲁",
+      "currency": "PEN",
+      "taxPercent": 18,
+      "team": {
+        "amount": 84,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 84
+    },
+    "PF": {
+      "region": "法属波利尼西亚",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "PG": {
+      "region": "巴布亚新几内亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PH": {
+      "region": "菲律宾",
+      "currency": "PHP",
+      "taxPercent": 12,
+      "team": {
+        "amount": 1450,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 1450
+    },
+    "PK": {
+      "region": "巴基斯坦",
+      "currency": "PKR",
+      "taxPercent": 0,
+      "team": {
+        "amount": 7000,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 7000
+    },
+    "PL": {
+      "region": "波兰",
+      "currency": "PLN",
+      "taxPercent": 23,
+      "team": {
+        "amount": 89,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 89
+    },
+    "PM": {
+      "region": "圣皮埃尔和密克隆群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PN": {
+      "region": "皮特凯恩群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PR": {
+      "region": "波多黎各",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PS": {
+      "region": "巴勒斯坦领土",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PT": {
+      "region": "葡萄牙",
+      "currency": "EUR",
+      "taxPercent": 23,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.14,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.13821138211382
+    },
+    "PW": {
+      "region": "帕劳",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "PY": {
+      "region": "巴拉圭",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "QA": {
+      "region": "卡塔尔",
+      "currency": "QAR",
+      "taxPercent": null,
+      "team": {
+        "amount": 91,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 91
+    },
+    "RE": {
+      "region": "留尼汪",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "RO": {
+      "region": "罗马尼亚",
+      "currency": "RON",
+      "taxPercent": 21,
+      "team": {
+        "amount": 110,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 110
+    },
+    "RS": {
+      "region": "塞尔维亚",
+      "currency": "EUR",
+      "taxPercent": 20,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "RW": {
+      "region": "卢旺达",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SA": {
+      "region": "沙特阿拉伯",
+      "currency": "SAR",
+      "taxPercent": 15,
+      "team": {
+        "amount": 94,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 94
+    },
+    "SB": {
+      "region": "所罗门群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SC": {
+      "region": "塞舌尔",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SD": {
+      "region": "苏丹",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SE": {
+      "region": "瑞典",
+      "currency": "SEK",
+      "taxPercent": 25,
+      "team": {
+        "amount": 220,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 220
+    },
+    "SG": {
+      "region": "新加坡",
+      "currency": "SGD",
+      "taxPercent": 9,
+      "team": {
+        "amount": 32,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 32
+    },
+    "SH": {
+      "region": "圣赫勒拿",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SI": {
+      "region": "斯洛文尼亚",
+      "currency": "EUR",
+      "taxPercent": 22,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.31,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.311475409836067
+    },
+    "SJ": {
+      "region": "斯瓦尔巴和扬马延",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SK": {
+      "region": "斯洛伐克",
+      "currency": "EUR",
+      "taxPercent": 23,
+      "team": {
+        "amount": 26,
+        "tax": "inclusive",
+        "psp_override": {
+          "amount": 21.14,
+          "tax": "exclusive"
+        }
+      },
+      "monthlyNet": 21.13821138211382
+    },
+    "SL": {
+      "region": "塞拉利昂",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SM": {
+      "region": "圣马力诺",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "inclusive"
+      },
+      "monthlyNet": null
+    },
+    "SN": {
+      "region": "塞内加尔",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SO": {
+      "region": "索马里",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SR": {
+      "region": "苏里南",
+      "currency": "USD",
+      "taxPercent": 10,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SS": {
+      "region": "南苏丹",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "ST": {
+      "region": "圣多美和普林西比",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SV": {
+      "region": "萨尔瓦多",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SX": {
+      "region": "荷属圣马丁",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "SZ": {
+      "region": "斯威士兰",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TC": {
+      "region": "特克斯和凯科斯群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TD": {
+      "region": "乍得",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TF": {
+      "region": "法属南部领地",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TG": {
+      "region": "多哥",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TH": {
+      "region": "泰国",
+      "currency": "THB",
+      "taxPercent": 7,
+      "team": {
+        "amount": 780,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 780
+    },
+    "TJ": {
+      "region": "塔吉克斯坦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TK": {
+      "region": "托克劳",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TL": {
+      "region": "东帝汶",
+      "currency": "USD",
+      "taxPercent": 0,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TM": {
+      "region": "土库曼斯坦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TN": {
+      "region": "突尼斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TO": {
+      "region": "汤加",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TR": {
+      "region": "土耳其",
+      "currency": "USD",
+      "taxPercent": 20,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TT": {
+      "region": "特立尼达和多巴哥",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TV": {
+      "region": "图瓦卢",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "TW": {
+      "region": "台湾",
+      "currency": "TWD",
+      "taxPercent": 5,
+      "team": {
+        "amount": 790,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 790
+    },
+    "TZ": {
+      "region": "坦桑尼亚",
+      "currency": "TZS",
+      "taxPercent": 18,
+      "team": {
+        "amount": 64800,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 64800
+    },
+    "UA": {
+      "region": "乌克兰",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "UG": {
+      "region": "乌干达",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "US": {
+      "region": "美国",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "UY": {
+      "region": "乌拉圭",
+      "currency": "USD",
+      "taxPercent": 22,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "UZ": {
+      "region": "乌兹别克斯坦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "VA": {
+      "region": "梵蒂冈",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "inclusive"
+      },
+      "monthlyNet": null
+    },
+    "VC": {
+      "region": "圣文森特和格林纳丁斯",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "VG": {
+      "region": "英属维尔京群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "VI": {
+      "region": "美属维尔京群岛",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "VN": {
+      "region": "越南",
+      "currency": "VND",
+      "taxPercent": 10,
+      "team": {
+        "amount": 649000,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 649000
+    },
+    "VU": {
+      "region": "瓦努阿图",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "WF": {
+      "region": "瓦利斯和富图纳",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "WS": {
+      "region": "萨摩亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "XK": {
+      "region": "科索沃",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "YE": {
+      "region": "也门",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "YT": {
+      "region": "马约特",
+      "currency": "EUR",
+      "taxPercent": null,
+      "team": {
+        "amount": 21,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 21
+    },
+    "ZA": {
+      "region": "南非",
+      "currency": "ZAR",
+      "taxPercent": 15,
+      "team": {
+        "amount": 400,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 400
+    },
+    "ZM": {
+      "region": "赞比亚",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "ZW": {
+      "region": "津巴布韦",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    },
+    "US2": {
+      "region": "美国 (US2)",
+      "currency": "USD",
+      "taxPercent": null,
+      "team": {
+        "amount": 25,
+        "tax": "exclusive"
+      },
+      "monthlyNet": 25
+    }
+  },
+  "plan": "business.month",
+  "seats": 5
+}

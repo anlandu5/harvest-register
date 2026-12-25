@@ -31,6 +31,7 @@ function tick() {
     span.textContent = remaining(s)
     span.classList.toggle('ready', s <= 0)
   }
+  window.onGardenTick?.(now)
 }
 function countdown(time) {
   const span = dom('span', '', 'countdown')

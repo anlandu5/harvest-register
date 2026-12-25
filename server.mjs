@@ -39,6 +39,13 @@ export default {
       })
     const path = url.pathname
     const admin = path.startsWith('/admin/api/')
+    if (path === '/fx' && request.method === 'GET') {
+      try {
+        return json(await latestRates(env.DB))
+      } catch {
+        return json({ ...fxBackup, fallback: true })
+      }
+    }
     if (path === '/harvests' && request.method === 'GET') {
       try {
         return await publicRows(env.DB, url)

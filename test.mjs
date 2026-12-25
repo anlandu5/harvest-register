@@ -21,6 +21,118 @@ try {
     assert(!/\/\*\s*(admin|shared|excel)\s*\*\//.test(html))
   }
   assert.equal((await fetch(root + '/bundle')).status, 404)
+  assert(!page.includes('quoteDialog') && !page.includes('折算明细'))
+  assert(page.includes('onGardenTick?.(now)'))
+  assert(!page.includes('本地体验') && !page.includes('本地预览'))
+  // Use a fixed sample rate table. No external service or live user data is needed.
+  const {
+    periodStart,
+    beijingStamp,
+    remainingValue,
+    fullValue,
+    regionCode,
+    regionValue,
+    priceBook,
+    fxFallback,
+  } = runInNewContext(
+    page.slice(page.indexOf('const priceBook ='), page.indexOf('let fx =')) +
+      '\n;({periodStart, beijingStamp, remainingValue, fullValue, regionCode, regionValue, priceBook, fxFallback})'
+  )
+  const rates = { USD: 1, CNY: 7, JPY: 150, EUR: 0.9, GBP: 0.8 }
+  assert.equal(regionValue([{ key: 'abc', label: '国家/地区' }], { abc: '英国' }), '英国')
+  assert.equal(regionCode('美区'), 'US')
+  assert.equal(regionCode('🇯🇵 日本'), 'JP')
+  assert.equal(regionCode('US'), 'US')
+  assert.equal(regionCode('英国 (GB)'), 'GB')
+  assert.equal(regionCode('未知'), undefined)
+  for (const blank of [undefined, null, '', '  ', '　', regionValue([], {})]) {
+    const price = fullValue(regionCode(blank), rates)
+    assert.equal(price.original, 125)
+    assert.equal(price.usd, 125)
+    assert.equal(price.cny, 875)
+    const end = Date.parse('2027-01-16T20:00:00+08:00')
+    assert.equal(remainingValue(end, end - 15.5 * 86400000, price)[0], '$62.50')
+    assert.equal(remainingValue(end, end - 15.5 * 86400000, price)[1], '¥437.50')
+  }
+  assert.equal(fullValue('EU', rates), null)
+  assert.equal(fullValue('XX', rates), null)
+  assert.equal(fullValue('JP', {}), null)
+  assert.equal(fullValue('JP', rates).original, 19250)
+  assert.equal(fullValue('US', rates).original, 125)
+  assert.equal(fullValue('GB', rates).original, 90)
+  assert.equal(fullValue('DE', rates).original, (26 / 1.19) * 5)
+  assert.equal(fullValue('GB', rates).usd, 112.5)
+  assert.equal(fullValue('GB', { ...rates, GBP: 1 }).usd, 90)
+  assert.equal(fullValue('GB', { ...rates, GBP: 1 }).original, 90)
+  const codes = Object.keys(priceBook.regions)
+  assert.equal(codes.length, 234)
+  for (const code of codes) {
+    const entry = priceBook.regions[code]
+    assert.equal(regionCode(entry.name), code, entry.name)
+    assert.equal(Boolean(fullValue(code, fxFallback.rates)), !['EU', 'SM', 'VA'].includes(code))
+  }
+  const usQuote = fullValue('US', rates)
+  const dayMs = 86400000
+  const bj = (text) => Date.parse(text.replace(' ', 'T') + '+08:00')
+  for (const [end, start, days] of [
+    ['2027-01-16', '2026-12-16', 31],
+    ['2027-03-16', '2027-02-16', 28],
+    ['2028-03-16', '2028-02-16', 29],
+    ['2027-05-16', '2027-04-16', 30],
+    ['2027-03-31', '2027-02-28', 31],
+    ['2028-03-30', '2028-02-29', 30],
+    ['2027-03-01', '2027-02-01', 28],
+    ['2027-02-28', '2027-01-28', 31],
+  ]) {
+    const due = bj(end + ' 00:18:36')
+    assert.equal(beijingStamp(periodStart(due)), start + ' 00:18:36')
+    assert.equal(due - periodStart(due), days * dayMs)
+    assert.equal(remainingValue(due, due - (days * dayMs) / 2, usQuote)[0], '$62.50')
+    assert.equal(remainingValue(due, due - (days * dayMs) / 2, usQuote)[1], '¥437.50')
+    assert.equal(remainingValue(due, due - 45 * dayMs, usQuote)[0], '$125.00')
+    assert.equal(remainingValue(due, due - 1000, usQuote)[0], '<$0.01')
+    assert.equal(remainingValue(due, due, usQuote)[0], '$0.00')
+    assert.equal(remainingValue(due, due + 1, usQuote)[1], '¥0.00')
+  }
+  const jan16 = bj('2027-01-16 12:34:56')
+  assert.equal(remainingValue(jan16, jan16 - dayMs, usQuote)[0], '$4.03')
+  assert.equal(remainingValue(jan16, jan16 - 10 * dayMs, usQuote)[0], '$40.32')
+  assert.equal(remainingValue(jan16, jan16 - 10.5 * dayMs, usQuote)[0], '$42.34')
+  assert.equal(remainingValue(jan16, jan16 - 1, null), null)
+  const fakeDb = new Map()
+  const latestRates = runInNewContext(
+    fs.readFileSync(new URL('./exchange.js', import.meta.url), 'utf8') + '\nlatestRates',
+    {
+      fxBackup: fxFallback,
+      AbortSignal,
+      readState: (db, key) => db.get(key),
+      putState: (db, key, v) => db.set(key, v),
+    }
+  )
+  const failed = async () => {
+    throw Error('offline')
+  }
+  const cached = await latestRates(fakeDb, failed)
+  assert.equal(cached.fallback, true)
+  assert.equal(cached.date, fxFallback.date)
+  fakeDb.clear()
+  let calls = 0
+  const newRates = Object.fromEntries(
+    Object.entries(fxFallback.rates).map(([k, v]) => [k.toLowerCase(), v])
+  )
+  newRates.cny = 7
+  const freshFX = await latestRates(fakeDb, async () => {
+    if (++calls === 1) return { ok: false }
+    return {
+      ok: true,
+      json: async () => ({ date: new Date().toISOString().slice(0, 10), usd: newRates }),
+    }
+  })
+  assert.equal(calls, 2)
+  assert.equal(freshFX.rates.CNY, 7)
+  assert.equal(freshFX.fallback, false)
+  assert.equal((await latestRates(fakeDb, failed)).rates.CNY, 7)
+
   const nextMonth = runInNewContext(
     page.slice(page.indexOf('function nextMonth('), page.indexOf('function fillHarvestTime(')) +
       '\nnextMonth'
@@ -124,7 +236,7 @@ try {
   fields = fields.concat(veg, note)
   await admin('fields', { fields, version })
   version = (await admin('list')).version
-  await post('/verify', { code: 'aa' }, 403)
+  await post('/verify', { code: crypto.randomUUID() }, 403)
   await admin('code', { code: newCode })
   await post('/verify', { code: code }, 403)
   const test = {

@@ -333,8 +333,8 @@
         top: 0;
         background: #eaf0df;
       }
-      th:last-child,
-      td:last-child {
+      th:nth-last-child(2),
+      td:nth-last-child(2) {
         width: 191px;
         text-align: right;
         font-variant-numeric: tabular-nums;
@@ -368,8 +368,8 @@
         td {
           padding: 11px 7px;
         }
-        th:last-child,
-        td:last-child {
+        th:nth-last-child(2),
+        td:nth-last-child(2) {
           width: 118px;
         }
         time span {
@@ -430,14 +430,14 @@
       .ready {
         color: #a34a1b;
       }
-      th:nth-last-child(2),
-      td:nth-last-child(2) {
+      th:nth-last-child(3),
+      td:nth-last-child(3) {
         text-align: center;
         width: 124px;
         font-variant-numeric: tabular-nums;
       }
-      th:last-child,
-      td:last-child {
+      th:nth-last-child(2),
+      td:nth-last-child(2) {
         width: 118px;
       }
       time {
@@ -493,12 +493,12 @@
           padding: 10px 3px;
           font-size: 14px;
         }
-        th:nth-last-child(2),
-        td:nth-last-child(2) {
+        th:nth-last-child(3),
+        td:nth-last-child(3) {
           width: 99px;
         }
-        th:last-child,
-        td:last-child {
+        th:nth-last-child(2),
+        td:nth-last-child(2) {
           width: 89px;
         }
         .countdown {
@@ -620,12 +620,12 @@
           display: inline;
           font-size: 14px;
         }
-        th:nth-last-child(2),
-        td:nth-last-child(2) {
+        th:nth-last-child(3),
+        td:nth-last-child(3) {
           width: 205px;
         }
-        th:last-child,
-        td:last-child {
+        th:nth-last-child(2),
+        td:nth-last-child(2) {
           width: 181px;
         }
         td small {
@@ -662,10 +662,10 @@
         table.split :is(th, td).detail {
           width: 88px;
         }
-        table.split :is(th, td):nth-last-child(2) {
+        table.split :is(th, td):nth-last-child(3) {
           width: 118px;
         }
-        table.split :is(th, td):last-child {
+        table.split :is(th, td):nth-last-child(2) {
           width: 117px;
         }
         table.split time span {
@@ -759,6 +759,47 @@
         color: var(--green);
         font-size: 14px;
       }
+      /* Keep the original paper layout, with a column for the prorated amount. */
+      :is(th, td).price {
+        width: 95px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      td.price { font-weight: 700; color: var(--green); }
+      td.price.zero { color: #61705e; font-weight: 500; }
+      @media (min-width: 941px) {
+        table.split :is(th, td):nth-last-child(2) { width: 150px; }
+        table.split :is(th, td):nth-last-child(3) { width: 190px; }
+        table.split .detail { width: 90px; }
+      }
+      @media (min-width: 660px) and (max-width: 940px) {
+        :is(th,td).price { width: 85px; }
+        table.split :is(th,td).detail { width: 82px; }
+        table.split :is(th,td) { padding-inline: 5px; }
+      }
+      @media (max-width: 659px) {
+        table.split.no-details tbody tr { grid-template-columns: 1fr 1fr; }
+        table.split tbody td:first-child { grid-column: 1 / -2; }
+        table.split tbody td.price {
+          grid-area: 1 / -2 / 2 / -1;
+          width: auto;
+          text-align: right;
+          font-size: 16px;
+        }
+        table.split tbody td:nth-last-child(2) { text-align: right; }
+      }
+      @media (max-width: 360px) {
+        table.split tbody td:nth-last-child(3) { text-align: left; }
+      }
+      .quote { display: inline-flex; flex-direction: column; gap: 0; align-items: flex-end; line-height:1.35; font-variant-numeric: tabular-nums; }
+      .quote span + span { font-size: 12px; font-weight: 500; color: #566957; }
+      #fxDate { font-size:12px; }
+      @media(max-width:450px) {
+        .tools { flex-wrap:wrap; gap:0 6px; }
+        #fxDate { order:3; flex-basis:100%; margin-bottom:5px; }
+        table.split tbody td.price::before { margin-bottom:0; }
+      }
     </style>
   </head>
   <body>
@@ -773,6 +814,7 @@
         </div>
         <div class="tools">
           <span>北京时间 <b id="wall"></b></span>
+          <span id="fxDate"></span>
           <button id="refresh">
             <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6" /></svg>刷新
           </button>
@@ -792,6 +834,7 @@
                 <th scope="col" id="who">种菜人</th>
                 <th scope="col" aria-sort="ascending">收菜时间 ↑</th>
                 <th scope="col" id="timeHeading">剩余时间</th>
+                <th scope="col" class="price">折算价</th>
               </tr>
             </thead>
             <tbody id="rows"></tbody>
@@ -890,6 +933,7 @@
     </main>
     <script>
       /*shared*/
+      /*pricing*/
       let version,
         fields = []
       const clock = Array.from(document.querySelectorAll('.time input'))
@@ -1057,7 +1101,8 @@
         who.textContent =
           inline.length === 1 ? inline[0].label : inline.length ? '登记信息' : '序号'
         const table = rows.closest('table')
-        table.classList.toggle('split', details.length > 0)
+        table.classList.add('split')
+        table.classList.toggle('no-details', !details.length)
         table.style.setProperty('--details', String(details.length))
         const header = who.parentElement
         header.querySelectorAll('.detail').forEach((cell) => cell.remove())
@@ -1107,6 +1152,10 @@
           status.append(
             showExpired ? dom('strong', '可收菜', 'ready') : countdown(item.harvest_time)
           )
+          const price = row.insertCell()
+          price.className = 'price'
+          price.dataset.label = '折算价'
+          price.append(priceNode(item.due, regionValue(visible,item.values)))
         }
         tick()
         el('notice').textContent =
@@ -1177,7 +1226,7 @@
         document.querySelector('h1').focus()
         refresh()
       }
-      el('refresh').onclick = () => refresh()
+      el('refresh').onclick = () => { refreshRates(); refresh() }
 
       el('view').onclick = home
       document.querySelectorAll('.back').forEach((button) => (button.onclick = home))
@@ -1311,6 +1360,8 @@
             line('收菜时间', time)
             line('剩余时间', '')
             receipt.lastChild.lastChild.append(countdown(time))
+            line('折算价', '')
+            receipt.lastChild.lastChild.append(priceNode(stampMs(time), regionValue(fields,values.extra)))
             tick()
             el('register').reset()
             el('custom').replaceChildren()
