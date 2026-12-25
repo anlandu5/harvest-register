@@ -3,6 +3,10 @@ main = "worker.mjs"
 compatibility_date = "2025-09-01"
 workers_dev = true
 
+# Optional public link. Leave blank to hide it.
+[vars]
+EAT_URL = ""
+
 [build]
 command = "node build.mjs"
 

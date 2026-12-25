@@ -20,6 +20,17 @@ function validTime(t) {
   const date = new Date(iso)
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 19) + 'Z' === iso
 }
+// Optional public navigation only. Service authentication never uses this URL.
+function withSiteLink(page, address) {
+  if (!address) return page
+  try {
+    const url = new URL(address)
+    if (url.protocol !== 'https:' || url.username || url.password) return page
+    return page.replace('hidden data-peer-link', () => 'href="' + url.origin + '/"')
+  } catch {
+    return page
+  }
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -27,16 +38,23 @@ export default {
       ['/', '/admin', '/admin/'].includes(url.pathname) &&
       ['HEAD', 'GET'].includes(request.method)
     )
-      return new Response(request.method === 'HEAD' ? null : url.pathname === '/' ? PAGE : ADMIN, {
-        headers: {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'no-store',
-          'Content-Security-Policy':
-            "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
-          'X-Content-Type-Options': 'nosniff',
-          'Referrer-Policy': 'no-referrer',
-        },
-      })
+      return new Response(
+        request.method === 'HEAD'
+          ? null
+          : url.pathname === '/'
+            ? withSiteLink(PAGE, env.EAT_URL)
+            : ADMIN,
+        {
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'Content-Security-Policy':
+              "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+            'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'no-referrer',
+          },
+        }
+      )
     const path = url.pathname
     const admin = path.startsWith('/admin/api/')
     if (path === '/fx' && request.method === 'GET') {

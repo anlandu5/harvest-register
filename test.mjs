@@ -268,6 +268,19 @@ try {
   assert(!JSON.stringify(await pub()).includes('备注'))
   assert.equal((await pub()).items[0].values[veg.key], '白菜')
   const publicList = await pub()
+  const crops = await (await fetch(root + '/harvests?crops=1')).json()
+  assert.equal(crops.items.length, publicList.items.length)
+  assert.deepEqual(Object.keys(crops.items[0]).sort(), [
+    'grower',
+    'harvest_time',
+    'key',
+    'number',
+    'region',
+    'team',
+  ])
+  assert.match(crops.items[0].key, /^[a-f0-9]{64}$/)
+  assert(!JSON.stringify(crops).includes('@'))
+  assert(!JSON.stringify(crops).includes('private-testing'))
   assert.equal(publicList.items[0].values[email.key], masked)
   assert(!JSON.stringify(publicList).includes(address))
   const offsetList = await (await fetch(root + '/harvests?offset=1')).json()

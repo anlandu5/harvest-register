@@ -169,6 +169,33 @@ async function publicRows(db, url) {
   if (!Number.isSafeInteger(offset) || offset < 0) return bad('页码有误')
   const { fields, version } = await config(db)
   const visible = fields.filter((f) => f.active && f.public)
+  // The meal register needs a stable key even after an edit link is reissued.
+  if (url.searchParams.get('crops') === '1') {
+    const { results } = await db
+      .prepare(
+        'SELECT id,request_id,grower,harvest_time,extra FROM harvests ORDER BY harvest_time,id LIMIT 51 OFFSET ?'
+      )
+      .bind(offset)
+      .all()
+    const items = await Promise.all(
+      results.slice(0, 50).map(async (r) => {
+        const extra = JSON.parse(r.extra)
+        const field = (label) => {
+          const f = visible.find((f) => f.label === label)
+          return f ? publicValue(label, f.key === 'grower' ? r.grower : extra[f.key]) : ''
+        }
+        return {
+          key: await hash('meal-crop:' + r.request_id),
+          number: r.id,
+          harvest_time: r.harvest_time,
+          grower: field('种菜人'),
+          region: field('国家地区'),
+          team: field('Team类型'),
+        }
+      })
+    )
+    return json({ items, more: results.length > 50, now: Date.now() })
+  }
   const { results } = await db
     .prepare(
       'SELECT grower, harvest_time, extra, edit_hash FROM harvests ORDER BY harvest_time, id LIMIT 51 OFFSET ?'
